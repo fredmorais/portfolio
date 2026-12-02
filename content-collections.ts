@@ -1,8 +1,5 @@
 import { defineCollection, defineConfig } from "@content-collections/core";
-import { compileMDX } from "@content-collections/mdx";
-import remarkGfm from "remark-gfm";
 import { z } from "zod";
-import { remarkCodeMeta } from "./src/lib/remark-code-meta";
 
 const posts = defineCollection({
     name: "posts",
@@ -17,15 +14,6 @@ const posts = defineCollection({
         image: z.string().optional(),
         content: z.string(),
     }),
-    transform: async (document, context) => {
-        const mdx = await compileMDX(context, document, {
-            remarkPlugins: [remarkGfm, remarkCodeMeta],
-        });
-        return {
-        ...document,
-            mdx,
-        };
-    },
 });
 
 export default defineConfig({

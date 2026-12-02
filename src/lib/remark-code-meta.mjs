@@ -1,10 +1,10 @@
-export function remarkCodeMeta() {
-    return (tree: any) => {
-        const walk = (node: any) => {
+export default function remarkCodeMeta() {
+    return (tree) => {
+        const walk = (node) => {
             if (!node || typeof node !== "object") return;
 
             if (node.type === "code") {
-                const meta: string | undefined = node.meta;
+                const meta = node.meta;
                 if (meta) {
                     node.data ||= {};
                     node.data.hProperties ||= {};

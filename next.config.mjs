@@ -1,4 +1,16 @@
 import { withContentCollections } from "@content-collections/next";
+import createMDX from "@next/mdx";
+import { fileURLToPath } from "node:url";
+
+const withMDX = createMDX({
+  options: {
+    remarkPlugins: [
+      "remark-gfm",
+      "remark-frontmatter",
+      fileURLToPath(new URL("./src/lib/remark-code-meta.mjs", import.meta.url)),
+    ],
+  },
+});
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -31,4 +43,4 @@ const nextConfig = {
 };
 
 // withContentCollections must be the outermost plugin
-export default withContentCollections(nextConfig);
+export default withContentCollections(withMDX(nextConfig));

@@ -2,6 +2,7 @@ import { CodeBlock } from "@/components/mdx/code-block";
 import { MediaContainer } from "@/components/mdx/media-container";
 import { LeonidaMarkerGrid } from "@/components/mdx/leonida-marker-grid";
 import type { ComponentProps } from "react";
+import type { MDXComponents } from "mdx/types";
 
 type CodeProps = ComponentProps<"code"> & {
   "data-language"?: string;
@@ -48,4 +49,8 @@ export const mdxComponents = {
     );
   },
 } as const;
+
+export function useMDXComponents(): MDXComponents {
+  return mdxComponents;
+}
 
