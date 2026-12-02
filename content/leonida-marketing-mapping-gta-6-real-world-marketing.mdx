@@ -1,0 +1,60 @@
+---
+title: "Leonida Marketing: Mapping GTA 6's Real-World Marketing"
+publishedAt: "2026-10-24"
+author: "Frederico Morais"
+summary: "How I built Leonida Marketing, a community map for tracking GTA VI billboards, murals, vehicles, and branded locations around the world."
+image: "/leonida-marketing.jpeg"
+---
+
+I'm excited for GTA 6. I've finally reached the "building a website about billboards" stage of waiting. With the marketing campaign ramping up, I decided to build a map to keep track of new sightings in Miami and other cities around the world.
+
+<a href="https://leonidamarket.ing" target="_blank" rel="noopener noreferrer">
+  Explore Leonida Marketing
+</a>
+
+I wanted a static site built with React. My first idea was an illustrated map with a few Miami landmarks in Grand Theft Auto's visual style. That meant deciding which landmarks to include, expanding the map for new installations, and starting over for each new city. Using a geographic map was more practical.
+
+I hadn't worked with maps in React before, so I asked GPT-6.1 for suggestions and settled on:
+
+- **React** for the user interface.
+- **MapLibre GL JS** for rendering the map.
+- **OpenFreeMap** for the vector tiles.
+- **OpenStreetMap** for the geographic data.
+
+Learning more about OpenFreeMap and OpenStreetMap made me appreciate the work behind the map. There's something remarkable about being able to build a project like this on geographic data maintained by volunteer contributors around the world.
+
+MapLibre was straightforward to use and did everything I needed, so it was an easy choice. I hosted the site on Cloudflare Pages because it's simple to use and free.
+
+I stored the sightings in a YAML file, grouped by city. Each entry includes map coordinates and links to the Reddit posts documenting it.
+
+The source code is on [GitHub](https://github.com/fredmorais/leonida-marketing).
+
+For the map pins, I used GPT-6.1 Sol to turn reference images into illustrations. The prompt asks for a consistent style and simplified details so each subject stays recognisable at marker size.
+
+<LeonidaMarkerGrid />
+
+<details className="my-6 rounded-xl border border-border p-4">
+<summary className="cursor-pointer font-medium text-foreground">View the image-generation prompt</summary>
+
+```text
+Use image 1 as the illustration style reference and image 2 as the subject reference.
+
+Create a standalone illustration of the main item, building, or installation in image 2, matching image 1’s polished, vector-like rendering.
+
+- Isolate the subject and remove its original surroundings.
+- Preserve its recognizable shape, proportions, colors, branding, and distinctive features.
+- Use crisp edges, bold shapes, subtle dimensional shading, and the same illustration finish as image 1.
+- Preserve the subject’s perspective, using a slight three-quarter view where appropriate.
+- Simplify small details so the subject remains identifiable at map-marker sizes.
+- Keep graphics and text printed on the subject itself.
+
+**Show only the subject.** Do not include the reference’s circular badge, pink border, pointer, sunset backdrop, background palm silhouettes, white outer keyline, or sticker outline. Retain natural illustrated outlines that define the subject.
+
+**Output:** One finished illustration, centered and fully visible, with modest transparent padding. Use a genuinely transparent background with alpha, including visible gaps within the subject. No scene, ground, cast shadow, glow, caption, additional labels, watermark, or checkerboard pattern.
+```
+
+</details>
+
+This idea has led me to try maps in React and learn more about the open data behing them. I now have somewhere to follow the campaign, and something of my own to keep building as it grows.
+
+Rockstar is making the game. I'm keeping track of the billboards. We're all doing our part.

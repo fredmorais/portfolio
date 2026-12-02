@@ -23,7 +23,7 @@ export const DATA = {
         name: "Website",
         url: "https://fredmorais.dev",
         icon: Icons.globe,
-        navbar: true,
+        navbar: false,
       },
       email: {
         name: "Email",
